@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEsecretlocXX: try the demo</title>
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--line:#2a2410;--gold:#FFBF00;--mint:#34D399;--red:#ff5a36;--text:#ececec;--dim:#9a9a9a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  header img{width:52px;height:52px}
+  .word{font-size:30px;font-weight:700;letter-spacing:.3px}
+  .word .me{color:var(--mint)} .word .s{color:var(--gold)} .word .xx{color:var(--mint)}
+  .sub{color:var(--dim);margin:0 0 22px}
+  .app{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #000a}
+  .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0e0e0e}
+  .dot{width:12px;height:12px;border-radius:50%;background:#444}
+  .bar .t{margin-left:8px;color:var(--dim);font-size:13px}
+  .screen{padding:26px}
+  .unlock{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+  canvas{width:min(480px,100%);aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000;display:block}
+  .form{width:300px;max-width:100%}
+  .form h2{margin:0 0 4px;color:var(--gold);font-size:22px}
+  label{display:block;color:var(--dim);font-size:13px;margin:14px 0 6px}
+  input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #3a3a3a;background:#0c0c0c;color:var(--text);font-size:15px}
+  input:focus{outline:none;border-color:var(--gold)}
+  .btn{display:inline-block;border:0;border-radius:8px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;background:#262626;color:var(--text)}
+  .btn.gold{background:var(--gold);color:#111}
+  .btn.mint{background:var(--mint);color:#062d1f}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .hint{font-size:13px;color:var(--dim);margin-top:12px}
+  .hint code{color:var(--mint);background:#0f1f19;padding:1px 6px;border-radius:5px}
+  .msg{min-height:22px;margin-top:10px;font-weight:600}
+  .msg.err{color:var(--red)} .msg.ok{color:var(--mint)}
+  .vault{display:none}
+  .vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .vbar .name{color:var(--gold);font-weight:700;font-size:20px;margin-right:auto}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tab{padding:7px 14px;border-radius:8px;cursor:pointer;color:var(--dim);border:1px solid transparent}
+  .tab.on{color:var(--gold);border-color:var(--line);background:#1b1708}
+  .grid{display:grid;grid-template-columns:180px 1fr;gap:16px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .groups div{padding:6px 10px;border-radius:7px;color:var(--dim);cursor:default}
+  .groups div.on{background:#0f2a20;color:var(--text)}
+  .entry{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #232323;border-radius:10px;margin-bottom:8px;background:#101010}
+  .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e9e2b8;color:#222;font-weight:700}
+  .entry .info{flex:1;min-width:0}
+  .entry .u{color:var(--dim);font-size:13px}
+  .pw{font-family:ui-monospace,Menlo,monospace;letter-spacing:1px}
+  .small{font-size:12px;padding:6px 10px}
+  .card{border:1px solid #232323;border-radius:12px;padding:16px;background:#101010}
+  .gen{font-family:ui-monospace,Menlo,monospace;font-size:17px;padding:12px;border-radius:8px;background:#0b0b0b;border:1px solid #333;word-break:break-all;color:var(--mint)}
+  .meter{height:8px;border-radius:5px;background:#222;margin-top:10px;overflow:hidden}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--mint))}
+  .drop{border:2px dashed #3a3220;border-radius:12px;padding:22px;text-align:center;color:var(--dim)}
+  .file{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px;border-radius:8px;background:#0c0c0c;border:1px solid #262626}
+  .file b{color:var(--text)} .tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#1b1708;color:var(--gold)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f2a20;color:var(--mint);padding:10px 16px;border-radius:10px;border:1px solid #1f5c45;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1}
+  h3{color:var(--gold);margin:40px 0 12px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .fact{border:1px solid var(--line);border-radius:12px;padding:16px;background:#101010}
+  .fact b{color:var(--mint);display:block;margin-bottom:4px}
+  .fact p{margin:0;color:#cfcfcf;font-size:14px}
+  footer{margin-top:36px;color:var(--dim);font-size:13px}
+  a{color:var(--mint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="">
+    <div class="word"><span class="me">ME</span><span class="s">secretloc</span><span class="xx">XX</span></div>
+  </header>
+  <p class="sub">An offline password vault and file encryptor by Mexxbora. This is a live demo: nothing here is real, and nothing you type leaves this page.</p>
+
+  <div class="app">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">MEsecretlocXX — Demo vault</span></div>
+
+    <!-- Unlock -->
+    <div class="screen" id="unlockScreen">
+      <div class="unlock">
+        <canvas id="dragon" width="480" height="270"></canvas>
+        <div class="form">
+          <h2>Unlock your vault</h2>
+          <div style="color:var(--dim);font-size:13px">Demo vault.mesecret</div>
+          <label for="pw">Master password</label>
+          <input id="pw" type="password" autocomplete="off" placeholder="Type the demo password">
+          <div class="row">
+            <button class="btn gold" id="unlockBtn">Unlock</button>
+            <button class="btn" id="wrongBtn">Try a wrong one</button>
+          </div>
+          <div class="msg" id="msg"></div>
+          <div class="hint">Demo password: <code>dragon cat welcome home</code><br>Try something wrong first to wake the dragon.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vault -->
+    <div class="screen vault" id="vaultScreen">
+      <div class="vbar">
+        <span class="name">Demo vault</span>
+        <button class="btn small" id="lockBtn">Lock</button>
+      </div>
+      <div class="tabs">
+        <div class="tab on" data-t="pw">Passwords</div>
+        <div class="tab" data-t="gen">Make a password</div>
+        <div class="tab" data-t="files">Encrypt a file</div>
+      </div>
+
+      <div id="t-pw" class="grid">
+        <div class="groups">
+          <div class="on">All entries (4)</div><div>Banking (1)</div><div>Email (1)</div><div>Shopping (1)</div><div>Travel (1)</div>
+        </div>
+        <div id="entries"></div>
+      </div>
+
+      <div id="t-gen" style="display:none">
+        <div class="card">
+          <div style="margin-bottom:8px;color:var(--dim)">A new password for a website, made on your own device:</div>
+          <div class="gen" id="genOut"></div>
+          <div class="meter"><i id="meter"></i></div>
+          <div style="color:var(--dim);font-size:13px;margin-top:6px" id="bits"></div>
+          <div class="row">
+            <button class="btn" data-mode="chars">Random characters</button>
+            <button class="btn" data-mode="words">Memorable passphrase</button>
+            <button class="btn mint" id="saveGen">Save as a new login</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-files" style="display:none">
+        <div class="card">
+          <div class="drop" id="drop">Drop a file or folder here, or <button class="btn small gold" id="pick">choose a demo file</button></div>
+          <div id="fileOut"></div>
+          <div style="color:var(--dim);font-size:13px;margin-top:12px">Encrypted files use the open <b>age</b> format, with a password or a post-quantum key (ML-KEM-768 + X25519). Double-click a .age file to open it in MEsecretlocXX.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Quick things to know</h3>
+  <div class="facts">
+    <div class="fact"><b>Two locks, not one</b><p>Your vault is sealed with AES-256-GCM-SIV inside XChaCha20-Poly1305, each with its own 256-bit key. A future break of one still leaves the other.</p></div>
+    <div class="fact"><b>Guessing is expensive</b><p>Every password guess costs an attacker 256 MiB to 2 GiB of memory (Argon2id), which slows the GPU rigs used to crack passwords.</p></div>
+    <div class="fact"><b>Offline, always</b><p>No account, no cloud, no tracking. The vault is one encrypted file you can back up anywhere.</p></div>
+    <div class="fact"><b>Strong passwords only</b><p>Master passwords need 15+ characters and a "Very strong" rating, as NIST SP 800-63B-4 asks. Add a keyfile for a second factor.</p></div>
+    <div class="fact"><b>Autofill that asks first</b><p>Browser autofill offers a login only on its own website, and needs Touch ID or your click before it fills.</p></div>
+    <div class="fact"><b>Absolute Privacy</b><p>One switch for the strictest setup: locks when you look away, hides the window from screenshots, 10-second clipboard, keyfile required.</p></div>
+    <div class="fact"><b>Ready for quantum</b><p>Files you encrypt with a key use NIST's post-quantum ML-KEM (FIPS 203) together with X25519.</p></div>
+    <div class="fact"><b>Mac, iPhone, iPad, Windows</b><p>The same vault file opens everywhere, with Face ID on iPhone and iPad.</p></div>
+  </div>
+  <footer>MEsecretlocXX by Mexxbora LLC · Demo only: passwords and files shown here are made up.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEMO = "dragon cat welcome home";
+const W = 480, H = 270, COLS = 8, FRAME_MS = 100, HOLD_MS = 800;
+const sheets = { open: Object.assign(new Image(), {src: "open.jpg"}), close: Object.assign(new Image(), {src: "close.jpg"}) };
+const FRAMES = { open: 46, close: 30 };
+const cv = document.getElementById("dragon"), g = cv.getContext("2d");
+let playing = null;
+
+function drawFrame(clip, i) {
+  const img = sheets[clip];
+  if (!img.complete) return;
+  g.drawImage(img, (i % COLS) * W, Math.floor(i / COLS) * H, W, H, 0, 0, W, H);
+}
+function rest() { drawFrame("close", 0); }
+sheets.close.onload = rest;
+if (sheets.close.complete) rest();
+
+function play(clip, done) {
+  const token = {}; playing = token;
+  const start = performance.now();
+  function tick(now) {
+    if (playing !== token) return;
+    const i = Math.floor((now - start) / FRAME_MS);
+    if (i < FRAMES[clip]) { drawFrame(clip, i); requestAnimationFrame(tick); }
+    else { drawFrame(clip, FRAMES[clip] - 1); playing = null; setTimeout(() => done && done(), clip === "open" ? HOLD_MS : 0); }
+  }
+  requestAnimationFrame(tick);
+}
+
+const pw = document.getElementById("pw"), msg = document.getElementById("msg");
+function tryUnlock(value) {
+  if (playing) return;
+  if (value.trim().toLowerCase() === DEMO) {
+    msg.className = "msg ok"; msg.textContent = "Deriving keys (Argon2id)…";
+    play("open", () => { showVault(true); });
+  } else {
+    msg.className = "msg err"; msg.textContent = value ? "Wrong password." : "Type a password first, or try a wrong one.";
+    if (value) play("close");
+  }
+}
+document.getElementById("unlockBtn").onclick = () => tryUnlock(pw.value);
+document.getElementById("wrongBtn").onclick = () => { pw.value = "letmein123"; tryUnlock(pw.value); };
+pw.addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(pw.value); });
+
+function showVault(on) {
+  document.getElementById("unlockScreen").style.display = on ? "none" : "block";
+  document.getElementById("vaultScreen").style.display = on ? "block" : "none";
+  if (!on) { pw.value = ""; msg.textContent = ""; rest(); }
+}
+document.getElementById("lockBtn").onclick = () => { showVault(false); toast("Locked"); };
+
+const entries = [
+  {t:"Sunshine Credit Union", u:"mexx.demo", g:"Banking", p:"q7#Vt!p2Lw9@zR4m"},
+  {t:"Email", u:"demo@example.com", g:"Email", p:"orbit-velvet-canyon-pickle-91"},
+  {t:"Shopping site", u:"demo_shopper", g:"Shopping", p:"Fz8&nK2^xQ6!vB1c"},
+  {t:"Airline", u:"FF 0042-DEMO", g:"Travel", p:"lantern-mosaic-tundra-ripple"},
+];
+function renderEntries() {
+  document.getElementById("entries").innerHTML = entries.map((e, k) => `
+    <div class="entry">
+      <div class="av">${e.t[0]}</div>
+      <div class="info"><div>${e.t}</div><div class="u">${e.u} · <span class="pw" id="p${k}">••••••••••••</span></div></div>
+      <button class="btn small" onclick="reveal(${k})">Show</button>
+      <button class="btn small gold" onclick="copyPw(${k})">Copy</button>
+    </div>`).join("");
+}
+window.reveal = k => { const s = document.getElementById("p"+k); s.textContent = s.textContent.startsWith("•") ? entries[k].p : "••••••••••••"; };
+window.copyPw = k => toast(`${entries[k].t} password copied · clears in 20 s`);
+renderEntries();
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  for (const id of ["pw","gen","files"]) document.getElementById("t-"+id).style.display = t.dataset.t === id ? (id === "pw" ? "grid" : "block") : "none";
+});
+
+const words = "amber anchor arcade banjo beacon blossom cactus canyon cedar comet coral cosmos dragon ember falcon fjord galaxy glacier harbor horizon jasmine jungle kettle lantern lotus marble meadow meteor mosaic nectar orbit orchid pebble pepper prism quartz quiver raven ripple saffron sequoia summit tango tundra velvet violet walnut willow zephyr".split(" ");
+const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+let genMode = "chars", genVal = "";
+function gen() {
+  if (genMode === "chars") {
+    const cs = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_+=";
+    genVal = Array.from({length: 20}, () => cs[rand(cs.length)]).join("");
+    var bits = 20 * Math.log2(cs.length);
+  } else {
+    genVal = Array.from({length: 6}, () => words[rand(words.length)]).join("-");
+    var bits = 77; // the real app uses the 7,776-word EFF list: 6 words ≈ 77 bits
+  }
+  document.getElementById("genOut").textContent = genVal;
+  document.getElementById("meter").style.width = Math.min(100, bits / 1.3) + "%";
+  document.getElementById("bits").textContent = `About ${Math.round(bits)} bits of strength · Very strong`;
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { genMode = b.dataset.mode; gen(); });
+document.getElementById("saveGen").onclick = () => {
+  entries.push({t:"New website", u:"you@example.com", g:"Web", p:genVal}); renderEntries();
+  toast("Saved to your vault as \"New website\""); gen();
+};
+gen();
+
+function encrypt(name, size) {
+  const out = document.getElementById("fileOut");
+  out.innerHTML = `<div class="file"><b>${name}</b> <span style="color:var(--dim)">${size}</span> <span class="tag">encrypting…</span></div>`;
+  setTimeout(() => {
+    out.innerHTML = `<div class="file"><b>${name}.age</b> <span style="color:var(--dim)">${size}</span> <span class="tag">ML-KEM-768 + X25519</span>
+      <button class="btn small" id="dec" style="margin-left:auto">Decrypt</button></div>`;
+    document.getElementById("dec").onclick = () => toast(`Decrypted ${name} back to its original`);
+    toast(`${name} encrypted · only your key opens it`);
+  }, 1100);
+}
+document.getElementById("pick").onclick = () => encrypt("Tax-return-2026.pdf", "2.4 MB");
+const drop = document.getElementById("drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.style.borderColor = "var(--gold)"; });
+drop.addEventListener("drop", e => { e.preventDefault(); drop.style.borderColor = "";
+  const f = e.dataTransfer.files[0]; if (f) encrypt(f.name, (f.size/1048576).toFixed(1) + " MB (demo: not really encrypted)"); });
+
+let tt;
+function toast(s) { const t = document.getElementById("toast"); t.textContent = s; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); }
+</script>
+</body>
+</html>
