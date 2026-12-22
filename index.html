@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEsecretlocXX: try the demo</title>
+<title>MEsecretlocXX: your passwords, locked on your own devices</title>
+<meta name="description" content="An offline password vault for Mac, Windows, iPhone, iPad and Android. No account, no cloud. Try the demo in your browser.">
 <style>
-  :root{--bg:#0a0a0a;--panel:#141414;--line:#2a2410;--gold:#FFBF00;--mint:#34D399;--red:#ff5a36;--text:#ececec;--dim:#9a9a9a}
+  @font-face{font-family:Playfair;src:url(data:font/woff2;base64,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) format("woff2");font-weight:600;font-display:swap}
+  :root{--bg:#000;--panel:#0d0d0d;--line:#2a2410;--gold:#FFBF00;--mint:#34D399;--red:#ff5a36;--text:#ececec;--dim:#9a9a9a}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
   header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
   header img{width:52px;height:52px}
-  .word{font-size:30px;font-weight:700;letter-spacing:.3px}
+  .word{font:600 34px/1.2 Playfair,Georgia,serif}
   .word .me{color:var(--mint)} .word .s{color:var(--gold)} .word .xx{color:var(--mint)}
   .sub{color:var(--dim);margin:0 0 22px}
   .app{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #000a}
-  .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0e0e0e}
-  .dot{width:12px;height:12px;border-radius:50%;background:#444}
-  .bar .t{margin-left:8px;color:var(--dim);font-size:13px}
+  .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#FFCF52,#FFBE3A 35%,#FBAE28 65%,#F4A01E)}
+  .dot{width:12px;height:12px;border-radius:50%;background:#14110a}
+  .bar .t{margin-left:8px;color:#064E2B;font-weight:700;font-size:14px}
   .screen{padding:26px}
   .unlock{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
   canvas{width:min(480px,100%);aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000;display:block}
@@ -79,6 +81,21 @@
   .end{margin-top:40px;border:1px solid var(--line);border-radius:14px;padding:22px;background:#101010}
   .end h3{margin-top:0}
   a{color:var(--mint)}
+  h1{font:600 clamp(30px,5.4vw,46px)/1.15 Playfair,Georgia,serif;margin:26px 0 12px;max-width:760px;text-wrap:balance}
+  .lead{max-width:700px;color:#d6d6d6}
+  .top{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px;margin:26px 0 34px;border-top:1px solid var(--line)}
+  .top div{padding:16px 0;border-bottom:1px solid var(--line)}
+  .top b{display:block;color:var(--gold);font-size:17px;margin-bottom:3px}
+  .top p{margin:0;color:#cfcfcf;font-size:14px}
+  .tabs{flex-wrap:wrap}
+  .tab{font:inherit;background:none}
+  .tab:focus-visible,.btn:focus-visible,.groups div:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .kit{font:600 clamp(14px,3.6vw,18px)/1.75 ui-monospace,Menlo,monospace;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:0 14px;background:#000}
+  .kit i{font-style:normal;color:var(--dim)}
+  .steps{margin:0;padding-left:22px}.steps li{margin:0 0 10px;color:#cfcfcf;font-size:14px}.steps b{color:var(--mint);display:block;font-size:15px}
+  .ha{display:flex;align-items:center;gap:8px;margin:0;color:var(--text);cursor:pointer}
+  .ha input{width:18px;height:18px;accent-color:var(--gold);margin:0}
+  @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -87,14 +104,21 @@
     <img src="icon.png" alt="">
     <div class="word"><span class="me">ME</span><span class="s">secretloc</span><span class="xx">XX</span></div>
   </header>
-  <p class="lead">Your passwords and private files, locked on your own devices, not in someone else's cloud.</p>
-  <p class="sub" style="margin-bottom:12px">For individuals, families and small businesses who want to keep their passwords to themselves.</p>
-  <ul class="pillars"><li>Offline</li><li>No account</li><li>No cloud</li><li>No tracking</li></ul>
-  <div class="cta"><a class="btn gold" href="mailto:chris@mexxbora.com?subject=MEsecretlocXX%20beta">Join the beta</a><span>or email chris@mexxbora.com</span></div>
-  <p class="sub">Try it below. This demo is a simulation of the app: the passwords are made up, and nothing you type leaves this page.</p>
+  <h1>Your passwords, locked on your own devices.</h1>
+  <p class="lead">MEsecretlocXX keeps your logins and private files in one encrypted vault that you hold. There is no account to open, no cloud to trust and no company server to break into. It is made for individuals, families and small businesses.</p>
+  <div class="cta"><a class="btn gold" href="mailto:chris@mexxbora.com?subject=MEsecretlocXX">Contact us</a><a class="btn" href="#demo">Try the demo</a><span>Mac, Windows, iPhone, iPad and Android</span></div>
+  <div class="top">
+    <div><b>It stays offline</b><p>Your vault is a single locked file. You decide where it lives and who has a copy.</p></div>
+    <div><b>Two locks, not one</b><p>Everything is encrypted twice, with two different methods. If one ever failed, the other still holds.</p></div>
+    <div><b>Autofill that asks first</b><p>It fills a login only on the website it belongs to, and only after your fingerprint or your click. It works through a browser extension on Mac and Windows. Safari isn't supported yet.</p></div>
+    <div><b>A way back, if you want one</b><p>Make a Recovery Kit: a key on paper that opens your vault if you forget your master password.</p></div>
+    <div><b>Private files too</b><p>On Mac and Windows, lock tax returns, medical records or whole folders with the same app.</p></div>
+    <div><b>High-Assurance Mode</b><p>Locks the moment you leave the app, clears copied passwords after 10 seconds, asks for a longer master password and allows no Recovery Kit.</p></div>
+  </div>
+  <p class="sub" id="demo">This demo is a simulation of the app. The passwords are made up, and nothing you type leaves this page.</p>
 
   <div class="app">
-    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">MEsecretlocXX — Demo vault</span></div>
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">Demo vault</span></div>
 
     <!-- Unlock -->
     <div class="screen" id="unlockScreen">
@@ -119,12 +143,15 @@
     <div class="screen vault" id="vaultScreen">
       <div class="vbar">
         <span class="name">Demo vault</span>
+        <label class="ha"><input type="checkbox" id="ha">High-Assurance Mode</label>
         <button class="btn small" id="lockBtn">Lock</button>
       </div>
       <div class="tabs">
-        <div class="tab on" data-t="pw">Passwords</div>
-        <div class="tab" data-t="gen">Make a password</div>
-        <div class="tab" data-t="files">Encrypt a file</div>
+        <button class="tab on" data-t="pw">Passwords</button>
+        <button class="tab" data-t="gen">Make a password</button>
+        <button class="tab" data-t="files">Encrypt a file</button>
+        <button class="tab" data-t="kit">Recovery Kit</button>
+        <button class="tab" data-t="guide">Password guide</button>
       </div>
 
       <div id="t-pw" class="grid">
@@ -148,27 +175,35 @@
         </div>
       </div>
 
+      <div id="t-kit" style="display:none"><div class="card" id="kitBox"></div></div>
+
+      <div id="t-guide" style="display:none"><div class="card"><ol class="steps">
+        <li><b>Let the app choose it</b>Press Suggest for six random words. Random words beat anything clever.</li>
+        <li><b>Write it on paper now</b>Then type it again from the paper. That proves the paper is right.</li>
+        <li><b>Store the paper like a passport</b>In a safe or a locked drawer, not beside the computer.</li>
+        <li><b>Keep it off every screen</b>No photo, email, chat, notes app or cloud file.</li>
+        <li><b>Use it only here</b>Never reuse it on a website. We will never ask you for it.</li>
+        <li><b>Change it only for a reason</b>If someone may have seen it, or the paper is missing.</li>
+        <li><b>Plan for forgetting</b>Make a Recovery Kit, and keep a backup of the vault file.</li>
+      </ol></div></div>
+
       <div id="t-files" style="display:none">
         <div class="card">
           <div class="drop" id="drop">Drop a file or folder here, or <button class="btn small gold" id="pick">choose a demo file</button></div>
           <div id="fileOut"></div>
-          <div style="color:var(--dim);font-size:13px;margin-top:12px">Encrypted files use the open <b>age</b> format, with a password or a post-quantum key (ML-KEM-768 + X25519). Double-click a .age file to open it in MEsecretlocXX.</div>
+          <div style="color:var(--dim);font-size:13px;margin-top:12px">Encrypted files use the open <b>age</b> format, with a password or a post-quantum key (ML-KEM-768 + X25519). File encryption is in the Mac and Windows apps.</div>
         </div>
       </div>
     </div>
   </div>
 
-  <h3>Quick things to know</h3>
+  <h3>More to know</h3>
   <div class="facts">
-    <div class="fact"><b>Offline, always</b><p>No account, no cloud, no tracking. Your vault is one locked file that you keep and back up wherever you like.</p></div>
-    <div class="fact"><b>Two locks, not one</b><p>Your vault is locked twice, with two different kinds of lock. Even if someone found a way through one, the other still holds.</p></div>
     <div class="fact"><b>Guessing is expensive</b><p>Every wrong guess costs an attacker's computer so much memory that trying billions of passwords stops being practical.</p></div>
-    <div class="fact"><b>Forgot your master password?</b><p>Nobody can reset it, not even us, and that is what keeps your vault safe. The app helps you pick one that's strong but easy to remember: write it down and keep it with your important papers.</p></div>
-    <div class="fact"><b>Strong passwords only</b><p>The app won't let you choose a weak master password, and it can suggest one for you. Add a keyfile if you want a second key.</p></div>
-    <div class="fact"><b>Autofill that asks first</b><p>It fills a login only on the website that login belongs to, and only after your fingerprint or your click.</p></div>
-    <div class="fact"><b>High-Assurance Mode</b><p>One switch for our strictest settings: locks the moment you switch to another app or your screen locks, blocks screenshots, clears copied passwords after 10 seconds.</p></div>
-    <div class="fact"><b>Ready for what's next</b><p>Files you lock with a key use the new encryption standard designed to hold up against future quantum computers.</p></div>
-    <div class="fact"><b>Has it been tested?</b><p>It's designed following US government (NIST and NSA) security guidance and checked in our own security reviews. An independent outside audit is planned before the public release.</p></div>
+    <div class="fact"><b>Forgot your master password?</b><p>We can't reset it, and that is what keeps your vault safe. You can make a Recovery Kit yourself: 8 lines on paper that open the vault. It's off until you make it, and you can cancel it at any time. Keep that paper in a safe, because whoever holds it can open the vault. You can also have it need a keyfile.</p></div>
+    <div class="fact"><b>Strong passwords only</b><p>The app won't accept a weak master password. It suggests one, shows a short guide, and has you type it back from paper before you continue.</p></div>
+    <div class="fact"><b>Ready for what's next</b><p>Files you lock with a key use a new encryption standard designed to hold up against future quantum computers.</p></div>
+    <div class="fact"><b>Has it been tested?</b><p>It's designed with US government (NIST and NSA) guidance in mind and checked in our own security reviews. No independent auditor has examined it yet.</p></div>
     <div class="fact"><b>Mac, Windows, iPhone, iPad, Android</b><p>The same vault file opens everywhere, with Face ID on iPhone and iPad and fingerprint unlock on Android.</p></div>
   </div>
   <details class="tech">
@@ -176,7 +211,8 @@
     <ul>
       <li>Vault: AES-256-GCM-SIV inside XChaCha20-Poly1305, independent 256-bit keys split with HKDF-SHA-512, with key commitment.</li>
       <li>Password stretching: Argon2id at 256 MiB, 1 GiB or 2 GiB per guess.</li>
-      <li>Master passwords: 15+ characters and a top strength rating, in line with NIST SP 800-63B-4.</li>
+      <li>Master passwords: 15+ characters and a top strength rating, in line with NIST SP 800-63B-4. Suggested passphrases: 6 random words, or 8 (103 bits) in High-Assurance Mode.</li>
+      <li>Recovery Kit: the vault's own 512-bit root secret, never a second lock in the file. Cancelling it, or changing the password, re-encrypts the vault with a new salt. Older copies of the vault still open with the old kit, so delete them.</li>
       <li>File encryption: the open age format, with hybrid ML-KEM-768 + X25519 (NIST FIPS 203) keys.</li>
       <li>One Rust core shared by every platform. No network code; the Android app has no internet permission.</li>
       <li>Not FIPS 140-3 validated or CNSA 2.0 certified, and not yet independently audited.</li>
@@ -184,8 +220,8 @@
   </details>
   <div class="end">
     <h3>Want the real thing?</h3>
-    <p class="sub" style="margin-bottom:14px">The beta for Mac, Windows, Android, iPhone and iPad starts soon. Tell us which devices you use and we'll send you an invitation.</p>
-    <div class="cta" style="margin:0"><a class="btn gold" href="mailto:chris@mexxbora.com?subject=MEsecretlocXX%20beta">Join the beta</a><span>chris@mexxbora.com</span></div>
+    <p class="sub" style="margin-bottom:14px">MEsecretlocXX is made for Mac, Windows, Android, iPhone and iPad. Tell us which devices you use and we'll let you know how to get it.</p>
+    <div class="cta" style="margin:0"><a class="btn gold" href="mailto:chris@mexxbora.com?subject=MEsecretlocXX">Contact us</a><span>chris@mexxbora.com</span></div>
   </div>
   <footer>MEsecretlocXX by Mexxbora LLC · Demo only: passwords and files shown here are made up.</footer>
 </div>
@@ -248,17 +284,9 @@ const entries = [
   {t:"Shopping site", u:"demo_shopper", g:"Shopping", p:"Fz8&nK2^xQ6!vB1c"},
   {t:"Airline", u:"FF 0042-DEMO", g:"Travel", p:"lantern-mosaic-tundra-ripple"},
 ];
-function renderEntries() {
-  document.getElementById("entries").innerHTML = entries.map((e, k) => `
-    <div class="entry">
-      <div class="av">${e.t[0]}</div>
-      <div class="info"><div>${e.t}</div><div class="u">${e.u} · <span class="pw" id="p${k}">••••••••••••</span></div></div>
-      <button class="btn small" onclick="reveal(${k})">Show</button>
-      <button class="btn small gold" onclick="copyPw(${k})">Copy (demo)</button>
-    </div>`).join("");
-}
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 window.reveal = k => { const s = document.getElementById("p"+k); s.textContent = s.textContent.startsWith("•") ? entries[k].p : "••••••••••••"; };
-window.copyPw = k => toast("Demo only: nothing was copied. In the app, the password is copied and cleared after 20 s.");
+window.copyPw = k => toast("Demo only: nothing was copied. In the app, the password is copied and cleared after " + (ha.checked ? 10 : 20) + " seconds.");
 let group = null;
 function renderGroups() {
   const names = [...new Set(entries.map(e => e.g))].sort();
@@ -267,8 +295,7 @@ function renderGroups() {
     .concat(names.map(n => `<div data-g="${n}" class="${group === n ? "on" : ""}">${n} (${entries.filter(e => e.g === n).length})</div>`)).join("");
   box.querySelectorAll("div").forEach(d => d.onclick = () => { group = d.dataset.g || null; renderEntries(); });
 }
-const baseRender = renderEntries;
-renderEntries = function () {
+function renderEntries() {
   renderGroups();
   document.getElementById("entries").innerHTML = entries.map((e, k) => ({e, k})).filter(x => !group || x.e.g === group).map(({e, k}) => `
     <div class="entry">
@@ -277,12 +304,12 @@ renderEntries = function () {
       <button class="btn small" onclick="reveal(${k})">Show</button>
       <button class="btn small gold" onclick="copyPw(${k})">Copy (demo)</button>
     </div>`).join("");
-};
+}
 renderEntries();
 
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
-  for (const id of ["pw","gen","files"]) document.getElementById("t-"+id).style.display = t.dataset.t === id ? (id === "pw" ? "grid" : "block") : "none";
+  for (const id of ["pw","gen","files","kit","guide"]) document.getElementById("t-"+id).style.display = t.dataset.t === id ? (id === "pw" ? "grid" : "block") : "none";
 });
 
 const words = "amber anchor arcade banjo beacon blossom cactus canyon cedar comet coral cosmos dragon ember falcon fjord galaxy glacier harbor horizon jasmine jungle kettle lantern lotus marble meadow meteor mosaic nectar orbit orchid pebble pepper prism quartz quiver raven ripple saffron sequoia summit tango tundra velvet violet walnut willow zephyr".split(" ");
@@ -308,14 +335,15 @@ document.getElementById("saveGen").onclick = () => {
 };
 gen();
 
-function encrypt(name, size) {
+function encrypt(rawName, size) {
+  const name = esc(rawName);
   const out = document.getElementById("fileOut");
   out.innerHTML = `<div class="file"><b>${name}</b> <span style="color:var(--dim)">${size}</span> <span class="tag">encrypting…</span></div>`;
   setTimeout(() => {
     out.innerHTML = `<div class="file"><b>${name}.age</b> <span style="color:var(--dim)">${size}</span> <span class="tag">ML-KEM-768 + X25519</span>
       <button class="btn small" id="dec" style="margin-left:auto">Decrypt</button></div>`;
-    document.getElementById("dec").onclick = () => toast(`Decrypted ${name} back to its original`);
-    toast(`${name} encrypted · only your key opens it`);
+    document.getElementById("dec").onclick = () => toast(`Decrypted ${rawName} back to its original`);
+    toast(`${rawName} encrypted · only your key opens it`);
   }, 1100);
 }
 document.getElementById("pick").onclick = () => encrypt("Tax-return-2026.pdf", "2.4 MB");
@@ -323,6 +351,34 @@ const drop = document.getElementById("drop");
 drop.addEventListener("dragover", e => { e.preventDefault(); drop.style.borderColor = "var(--gold)"; });
 drop.addEventListener("drop", e => { e.preventDefault(); drop.style.borderColor = "";
   const f = e.dataTransfer.files[0]; if (f) encrypt(f.name, (f.size/1048576).toFixed(1) + " MB (demo: not really encrypted)"); });
+
+// Recovery Kit: made-up lines that only look like the real ones.
+const ha = document.getElementById("ha"), kitBox = document.getElementById("kitBox");
+const line = () => Array.from({length: 4}, () => Array.from({length: 4}, () => "0123456789ABCDEFGHJKMNPQRSTVWXYZ"[rand(32)]).join("")).join("-");
+let kit = null, kitReady = false, ask = 2;
+function renderKit() {
+  if (ha.checked) {
+    kitBox.innerHTML = `<b>No Recovery Kit in High-Assurance Mode</b><p class="hint">A kit would be a second way in, so this mode doesn't allow one. Turning the mode on cancels a kit you already have.</p>`;
+  } else if (!kit) {
+    kitBox.innerHTML = `<b>A key on paper, in case you forget your master password</b><p class="hint">It's optional and off until you make one. In the app, making it needs your master password.</p><div class="row"><button class="btn gold" id="mk">Make a demo kit</button></div>`;
+    document.getElementById("mk").onclick = () => { kit = Array.from({length: 8}, line); ask = 2 + rand(7); renderKit(); };
+  } else if (!kitReady) {
+    kitBox.innerHTML = `<b>Put this on paper</b><div class="kit">${kit.map((l, i) => `<i>${i + 1}</i><span>${l}</span>`).join("")}</div>
+      <label for="ln">Check: type line ${ask} from your paper</label><input id="ln" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><div class="msg err" id="km"></div><div class="row"><button class="btn gold" id="kd">Done</button></div>`;
+    const norm = t => t.toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+    const done = () => {
+      if (norm(document.getElementById("ln").value) === norm(kit[ask - 1])) { kitReady = true; renderKit(); toast("Recovery Kit ready. Put the paper in your safe."); }
+      else document.getElementById("km").textContent = `That isn't line ${ask}. Compare it with the screen.`;
+    };
+    document.getElementById("kd").onclick = done;
+    document.getElementById("ln").onkeydown = e => { if (e.key === "Enter") done(); };
+  } else {
+    kitBox.innerHTML = `<b>This vault has a Recovery Kit</b><p class="hint">If the paper is lost or someone saw it, cancel the kit and it stops working. Older copies of the vault still open with it, so delete those.</p><div class="row"><button class="btn" id="kc">Cancel the kit</button></div>`;
+    document.getElementById("kc").onclick = () => { kit = null; kitReady = false; renderKit(); toast("The kit no longer opens this vault"); };
+  }
+}
+ha.onchange = () => { const had = kit; kit = null; kitReady = false; renderKit(); toast(ha.checked ? "High-Assurance Mode on" + (had ? ". The kit was cancelled" : "") : "High-Assurance Mode off"); };
+renderKit();
 
 let tt;
 function toast(s) { const t = document.getElementById("toast"); t.textContent = s; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); }
