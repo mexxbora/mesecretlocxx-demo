@@ -15,7 +15,7 @@ Type a wrong password first to wake the dragon. The demo password is `dragon cat
 - **Makes guessing expensive.** Every guess costs an attacker 256 MB to 2 GB of memory.
 - **Fills in logins, but asks first.** Only on the website the login belongs to, only after you approve. (Mac and Windows, through a browser extension. Not in Safari yet.)
 - **Gives you a way back.** An optional Recovery Kit on paper opens the vault if you forget your master password. Off until you make it, and you can cancel it.
-- **Encrypts private files.** Lock documents or whole folders on Mac and Windows, in the open `age` format.
+- **Encrypts private files.** Lock documents or whole folders on Mac, Windows and Android, in the open `age` format.
 - **High-Assurance Mode.** One switch for the strictest settings, with no Recovery Kit.
 
 ## Good to know
@@ -25,7 +25,7 @@ Type a wrong password first to wake the dragon. The demo password is `dragon cat
 
 ## Get in touch
 
-Email [chris@mexxbora.com](mailto:chris@mexxbora.com?subject=MEsecretlocXX) and tell us which devices you use.
+Email [support@mexxbora.com](mailto:support@mexxbora.com?subject=MEsecretlocXX) and tell us which devices you use.
 
 ---
 © 2026 Mexxbora LLC. All rights reserved. The Playfair Display font is under the [SIL Open Font License](https://openfontlicense.org).
