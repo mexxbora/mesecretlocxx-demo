@@ -21,7 +21,7 @@ Type a wrong password first to wake the dragon. The demo password is `dragon cat
 ## Good to know
 
 - This repository holds only the demo page. It is a simulation with made-up data, not the app's source code.
-- The app is designed with NIST and NSA guidance in mind and checked in our own reviews. No independent auditor has examined it yet, and it isn't FIPS 140-3 validated.
+- The app is designed with NIST and NSA guidance in mind and checked in our own reviews. It isn't FIPS 140-3 validated.
 
 ## Get in touch
 
